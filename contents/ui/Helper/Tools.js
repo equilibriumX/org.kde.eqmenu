@@ -10,7 +10,7 @@
 .pragma library
 .import org.kde.plasma.core as PCore
 
-const defaultIconName = "start-here-kde-symbolic";
+const defaultIconName = "eqmenu-default";
 
 function iconOrDefault(formFactor, preferredIconName) {
     // Vertical panels must have an icon, at least a default one.

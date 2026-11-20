@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="370" height="370" viewBox="0 0 370 370">
+  <title>Three horizontal bars with a thin italic Q</title>
+
+
+
+  <text x="60" y="310"
+        fill="#eeeeee"
+        font-family="DejaVu Sans, sans-serif"
+        font-size="404"
+        font-weight="300"
+        font-style="italic"
+        text-anchor="start"
+        letter-spacing="-2">Q</text>
+    <g fill="#eeeeee" stroke="#dddddd" stroke-width="2" stroke-linejoin="miter">
+    <rect x="0" y="11" width="196" height="83"/>
+    <rect x="0" y="131" width="196" height="83"/>
+    <rect x="0" y="257" width="196" height="83"/>
+  </g>
+</svg>

@@ -59,7 +59,7 @@
             <default>false</default>
         </entry>
         <entry name="launcherIcon" type="string">
-            <default>start-here-kde-symbolic</default>
+            <default>eqmenu-default</default>
         </entry>
         <entry name="launcherIconText" type="string">
             <default></default>
@@ -89,4 +89,3 @@
         </entry>
     </group>
 </kcfg>
-

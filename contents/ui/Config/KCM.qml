@@ -72,7 +72,7 @@ KCMU.SimpleKCM {
 
     function restoreDefaults() {
         // TODO get default values from main.xml
-        cfg_launcherIcon = 'start-here-kde-symbolic'
+        cfg_launcherIcon = 'eqmenu-default'
         cfg_isAlphaSorted = false
         cfg_isNewHighlighted = true
         cfg_isUpdateOnHover = false
@@ -88,7 +88,7 @@ KCMU.SimpleKCM {
 
         cfg_isPaneOrderReversed = false
         cfg_isListCompact = false
-        cfg_launcherIcon = 'start-here-kde-symbolic'
+        cfg_launcherIcon = 'eqmenu-default'
         cfg_launcherIconText = ''
         cfg_userIconSize = '3'
         cfg_gridIconSize = '3'

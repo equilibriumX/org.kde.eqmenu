@@ -30,6 +30,15 @@ import "../Helper/Tools.js" as Tools
 KCM {
     id: root
 
+    // Keep the preview synchronized with the active Plasma color theme.
+    readonly property bool isDarkTheme: {
+        const color = Kirigami.Theme.backgroundColor;
+        return (0.2126 * color.r + 0.7152 * color.g + 0.0722 * color.b) < 0.5;
+    }
+    readonly property string defaultLauncherIconSource: Qt.resolvedUrl(
+        "../assets/" + (isDarkTheme ? "EQ-b-light.svg" : "EQ-b-dark.svg")
+    )
+
     property alias  cfg_isPaneOrderReversed: isPaneOrderReversedOn.checked
     property alias  cfg_isListCompact: isListCompact.checked
     property string cfg_launcherIcon: cfg_launcherIconDefault
@@ -119,7 +128,9 @@ KCM {
                     anchors.centerIn: parent
                     width: Kirigami.Units.iconSizes.large
                     height: width
-                    source: Tools.iconOrDefault(Plasmoid.formFactor, root.cfg_launcherIcon)
+                    source: Tools.iconOrDefault(Plasmoid.formFactor, root.cfg_launcherIcon) === Tools.defaultIconName
+                        ? root.defaultLauncherIconSource
+                        : Tools.iconOrDefault(Plasmoid.formFactor, root.cfg_launcherIcon)
                 }
             }
 

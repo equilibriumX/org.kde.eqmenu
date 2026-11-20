@@ -197,7 +197,18 @@ PlasmoidItem {
     }
     //END
 
-    Plasmoid.icon: Plasmoid.configuration.launcherIcon
+    // Select the matching EQMenu icon variant from the current Plasma theme.
+    readonly property bool isDarkTheme: {
+        const color = Kirigami.Theme.backgroundColor;
+        return (0.2126 * color.r + 0.7152 * color.g + 0.0722 * color.b) < 0.5;
+    }
+    readonly property string defaultLauncherIconSource: Qt.resolvedUrl(
+        "assets/" + (isDarkTheme ? "EQ-b-light.svg" : "EQ-b-dark.svg")
+    )
+
+    Plasmoid.icon: Plasmoid.configuration.launcherIcon === Tools.defaultIconName
+        ? kickoff.defaultLauncherIconSource
+        : Plasmoid.configuration.launcherIcon
 
     switchWidth: fullRepresentationItem ? QQL.Layout.minimumWidth : -1
     switchHeight: fullRepresentationItem ? QQL.Layout.minimumHeight : -1
@@ -299,7 +310,7 @@ PlasmoidItem {
                 QQL.Layout.preferredHeight: !kickoff.isVertical ? -1 : width
                 QQL.Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
 
-                source: buttonIcon.valid ? null : Tools.defaultIconName
+                source: buttonIcon.valid ? null : kickoff.defaultLauncherIconSource
                 active: compactRoot.containsMouse || compactDragArea.containsDrag
                 visible: !buttonIcon.valid && Plasmoid.icon !== "" && !imageFallback.visible
             }

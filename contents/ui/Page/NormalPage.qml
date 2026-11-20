@@ -37,6 +37,7 @@ EmptyPage {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.maximumWidth: 380
+            Layout.bottomMargin: 60
 
             BasePage {
                 id: rightBasePage
@@ -122,6 +123,7 @@ contentAreaComponent: KickoffListView {
             id: leftContainer
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.bottomMargin: 60
 
             HorizontalStackView {
                 id: stackView
