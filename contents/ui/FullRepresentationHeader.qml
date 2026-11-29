@@ -73,7 +73,7 @@ PExtras.PlasmoidHeading {
                 spacing: root.spacing
                 anchors.left: parent.left
                 height: parent.height
-                width: root.preferredNameAndIconWidth - layoutContainer.anchors.leftMargin
+                width: root.preferredNameAndIconWidth - layoutContainer.anchors.leftMargin, 320
                 LayoutMirroring.enabled: kickoff.sidebarOnRight
 
                 KirigamiPComponents.AvatarButton {
@@ -172,42 +172,40 @@ PExtras.PlasmoidHeading {
                     PComponents.ToolTip.visible: infoLabel.truncated && containsMouse
                 }
             }
-            RowLayout {
-                id: rowLayout
-                spacing: root.spacing
-                height: parent.height
-                anchors {
-                    left: nameAndIcon.right
-                    right: parent.right
-                }
-                LayoutMirroring.enabled: kickoff.sidebarOnRight
-                Keys.onDownPressed: event => {
-                    kickoff.contentArea.forceActiveFocus(Qt.TabFocusReason);
-                }
-
-                PExtras.SearchField {
+            PExtras.SearchField {
                     id: searchField
-                    Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
-                    Layout.fillWidth: true
-                    Layout.leftMargin: kickoff.backgroundMetrics.leftPadding
+
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    width: Math.min(500, parent.width * 0.45)
+
                     focus: true
-                    // larger padding and height for the search field
+
                     leftPadding: Math.round(Kirigami.Units.iconSizes.sizeForLabels * 2)
                     rightPadding: leftPadding
-                    background: Rectangle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        color: Kirigami.Theme.backgroundColor
-                        height: searchField.leftPadding * 1.25
-                        radius: height
+
+                    background: Item {
+                        Rectangle {
+                            anchors {
+                                left: parent.left
+                                right: parent.right
+                                bottom: parent.bottom
+                                 bottomMargin: -5
+                            }
+                            height: 1
+                            color: Kirigami.Theme.textColor
+                            opacity: 0.45
+                        }
                     }
 
                     Binding {
                         target: kickoff
                         property: "searchField"
                         value: searchField
-                        // there's only one header ever, so don't waste resources
                         restoreMode: Binding.RestoreNone
                     }
+
                     Connections {
                         target: kickoff
                         function onExpandedChanged() {
@@ -216,23 +214,29 @@ PExtras.PlasmoidHeading {
                             }
                         }
                     }
+
                     onTextEdited: {
                         searchField.forceActiveFocus(Qt.ShortcutFocusReason)
                     }
+
                     Keys.priority: Keys.AfterItem
                     Keys.forwardTo: kickoff.contentArea !== null ? kickoff.contentArea.view : []
+
                     Keys.onTabPressed: event => {
                         root.tabSetFocus(event, nextItemInFocusChain(false));
                     }
+
                     Keys.onBacktabPressed: event => {
                         root.tabSetFocus(event, nextItemInFocusChain());
                     }
+
                     Keys.onLeftPressed: event => {
                         if (activeFocus) {
                             nextItemInFocusChain(kickoff.sidebarOnRight).forceActiveFocus(
                                 Application.layoutDirection === Qt.RightToLeft ? Qt.TabFocusReason : Qt.BacktabFocusReason)
                         }
                     }
+
                     Keys.onRightPressed: event => {
                         if (activeFocus) {
                             nextItemInFocusChain(!kickoff.sidebarOnRight).forceActiveFocus(
@@ -240,6 +244,20 @@ PExtras.PlasmoidHeading {
                         }
                     }
                 }
+            RowLayout {
+                id: rowLayout
+                spacing: root.spacing
+                height: parent.height
+                anchors {
+                        right: parent.right
+                        verticalCenter: parent.verticalCenter
+                    }
+
+                LayoutMirroring.enabled: kickoff.sidebarOnRight
+                Keys.onDownPressed: event => {
+                    kickoff.contentArea.forceActiveFocus(Qt.TabFocusReason);
+                }
+
 
                 PComponents.ToolButton {
                     id: configureButton
